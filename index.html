@@ -28,7 +28,6 @@
       padding-bottom: 76px;
     }
 
-    /* Top Bar */
     header {
       position: sticky;
       top: 0;
@@ -93,7 +92,6 @@
       background: var(--navy-hover);
     }
 
-    /* Category Chips */
     .categories {
       display: flex;
       align-items: center;
@@ -125,14 +123,12 @@
       color: #FFFFFF;
     }
 
-    /* Main Container */
     main {
       padding: 18px 20px;
       max-width: 1440px;
       margin: 0 auto;
     }
 
-    /* 3-Column Video Row */
     .video-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -214,7 +210,6 @@
       color: var(--muted);
     }
 
-    /* Shorts Horizontal Shelf */
     .shorts-shelf {
       margin: 10px 0 28px 0;
     }
@@ -284,7 +279,6 @@
       line-height: 1.25;
     }
 
-    /* Empty State Box */
     .empty-state {
       text-align: center;
       padding: 64px 20px;
@@ -306,7 +300,6 @@
       margin-bottom: 18px;
     }
 
-    /* Fixed Bottom Navigation Bar */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -344,7 +337,6 @@
       height: 22px;
     }
 
-    /* Modals */
     .modal {
       display: none;
       position: fixed;
@@ -412,7 +404,6 @@
       cursor: pointer;
     }
 
-    /* Player Modal */
     .player-card {
       background: var(--bg);
       width: 100%;
@@ -451,7 +442,6 @@
 </head>
 <body>
 
-  <!-- Top Navigation -->
   <header>
     <a href="#" class="brand" onclick="switchTab('home'); return false;">
       <svg width="38" height="32" viewBox="0 0 120 104" fill="none" xmlns="http://w3.org">
@@ -469,6 +459,8 @@
     </div>
   </header>
 
-  <!-- Category Bar -->
   <nav class="categories">
     <button class="chip active" onclick="setCategory('All', this)">All</button>
+    <button class="chip" onclick="setCategory('New to you', this)">New to you</button>
+    <button class="chip" onclick="setCategory('Gaming', this)">Gaming</button>
+    <button class="chip" onclick="setCategory('Music', this)">Music</button>
