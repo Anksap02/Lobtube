@@ -8,6 +8,7 @@
     :root {
       --navy: #082D6E;
       --navy-hover: #0B3C91;
+      --navy-soft: #E8EEF8;
       --bg: #FFFFFF;
       --surface: #F3F5F9;
       --text: #0F172A;
@@ -25,9 +26,10 @@
     body {
       background-color: var(--bg);
       color: var(--text);
+      padding-bottom: 76px; /* Space for fixed bottom nav */
     }
 
-    /* Top Navigation Bar */
+    /* Top Bar */
     header {
       position: sticky;
       top: 0;
@@ -35,10 +37,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 24px;
+      padding: 10px 20px;
       background: var(--bg);
       border-bottom: 1px solid var(--border);
-      gap: 16px;
+      gap: 12px;
     }
 
     .brand {
@@ -47,56 +49,79 @@
       gap: 10px;
       text-decoration: none;
       color: var(--navy);
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 800;
       letter-spacing: -0.5px;
+      flex-shrink: 0;
     }
 
-    .search-box {
+    .header-actions {
       display: flex;
-      flex: 1;
-      max-width: 520px;
+      align-items: center;
+      gap: 10px;
     }
 
-    .search-box input {
-      width: 100%;
-      padding: 10px 16px;
+    .search-input {
+      padding: 8px 14px;
       border: 1px solid var(--border);
-      border-right: none;
-      border-radius: 999px 0 0 999px;
-      font-size: 0.95rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      width: 220px;
       outline: none;
+      background: var(--surface);
     }
 
-    .search-box input:focus {
+    .search-input:focus {
       border-color: var(--navy);
+      background: #FFFFFF;
     }
 
-    .search-box button {
-      padding: 10px 20px;
+    .upload-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       background: var(--navy);
       color: #FFFFFF;
-      border: 1px solid var(--navy);
-      border-radius: 0 999px 999px 0;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
       cursor: pointer;
-      font-weight: 600;
     }
 
-    .search-box button:hover {
+    .upload-btn:hover {
       background: var(--navy-hover);
     }
 
-    /* Category Chips */
+    /* Category Pills Bar */
     .categories {
       display: flex;
-      gap: 10px;
-      padding: 14px 24px;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
       overflow-x: auto;
       border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .explore-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 10px;
+      background: var(--surface);
+      border-radius: 8px;
+      color: var(--navy);
+      flex-shrink: 0;
     }
 
     .chip {
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 8px;
       border: none;
       background: var(--surface);
@@ -112,30 +137,41 @@
       color: #FFFFFF;
     }
 
-    /* Main Container */
+    /* Main Feed Container */
     main {
-      padding: 24px;
-      max-width: 1400px;
+      padding: 18px 20px;
+      max-width: 1440px;
       margin: 0 auto;
     }
 
-    /* Regular Video Grid */
-    .video-grid {
+    /* 3-Column Tablet Video Grid */
+    .video-row {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
     }
 
-    .card {
+    @media (max-width: 900px) {
+      .video-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .video-row {
+        grid-template-columns: 1fr;
+      }
+      .search-input {
+        width: 140px;
+      }
+    }
+
+    .video-card {
       cursor: pointer;
-      transition: transform 0.15s ease;
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-    }
-
-    .thumb {
+    .thumb-16x9 {
       width: 100%;
       aspect-ratio: 16 / 9;
       background: var(--surface);
@@ -143,33 +179,36 @@
       overflow: hidden;
       position: relative;
       border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .thumb img {
+    .thumb-16x9 video, .thumb-16x9 img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .duration {
+    .duration-badge {
       position: absolute;
       bottom: 8px;
       right: 8px;
       background: rgba(8, 45, 110, 0.92);
       color: #FFFFFF;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 3px 6px;
+      padding: 2px 6px;
       border-radius: 4px;
     }
 
-    .meta {
+    .video-meta {
       display: flex;
-      gap: 12px;
-      margin-top: 12px;
+      gap: 10px;
+      margin-top: 10px;
     }
 
-    .avatar {
+    .channel-avatar {
       width: 36px;
       height: 36px;
       border-radius: 50%;
@@ -179,244 +218,270 @@
       align-items: center;
       justify-content: center;
       font-weight: 700;
+      font-size: 0.9rem;
       flex-shrink: 0;
     }
 
-    .details h3 {
-      font-size: 1rem;
+    .video-text h3 {
+      font-size: 0.95rem;
       line-height: 1.3;
-      margin-bottom: 4px;
+      font-weight: 600;
+      margin-bottom: 3px;
     }
 
-    .details p {
-      font-size: 0.85rem;
+    .video-text p {
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
-    /* Shorts Section */
-    .shorts-section {
-      margin: 36px 0;
-      padding: 24px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+    /* Shorts Horizontal Shelf (Matches Screenshot 1) */
+    .shorts-shelf {
+      margin: 10px 0 28px 0;
     }
 
-    .shorts-section.standalone {
-      margin-top: 0;
-      padding-top: 0;
-      border-top: none;
-      border-bottom: none;
-    }
-
-    .section-header {
+    .shorts-header {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 8px;
+      margin-bottom: 14px;
       color: var(--navy);
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 800;
     }
 
-    .shorts-grid {
+    .shorts-row {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 1024px) {
+      .shorts-row {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .shorts-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     .short-card {
       cursor: pointer;
-      transition: transform 0.15s ease;
     }
 
-    .short-card:hover {
-      transform: translateY(-3px);
-    }
-
-    .short-thumb {
+    .thumb-9x16 {
       width: 100%;
       aspect-ratio: 9 / 16;
       background: var(--surface);
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
       position: relative;
       border: 1px solid var(--border);
     }
 
-    .short-thumb img {
+    .thumb-9x16 video, .thumb-9x16 img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .short-badge {
+    .new-badge {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      background: var(--navy);
-      color: #FFFFFF;
+      top: 8px;
+      left: 8px;
+      background: #FFFFFF;
+      color: var(--navy);
       font-size: 0.7rem;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 6px;
-      letter-spacing: 0.5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
 
-    .short-info {
-      margin-top: 10px;
+    .short-title {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
-    .short-info h4 {
-      font-size: 0.95rem;
-      line-height: 1.3;
-      margin-bottom: 4px;
+    /* Empty State Box */
+    .empty-state {
+      text-align: center;
+      padding: 64px 20px;
+      background: var(--surface);
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      margin-top: 12px;
     }
 
-    .short-info p {
-      font-size: 0.8rem;
+    .empty-state h2 {
+      color: var(--navy);
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
       color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
     }
 
-    /* Video Player Modal */
+    /* Fixed Bottom Navigation Bar (Matches Both Screenshots) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 16px;
+    }
+
+    .nav-item.active {
+      color: var(--navy);
+    }
+
+    .nav-item svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Modals (Upload & Player) */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.7);
+      background: rgba(15, 23, 42, 0.65);
       z-index: 200;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
     }
 
     .modal.open {
       display: flex;
     }
 
-    .modal-content {
+    .modal-card {
+      background: var(--bg);
+      width: 100%;
+      max-width: 500px;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-card h2 {
+      color: var(--navy);
+      margin-bottom: 16px;
+      font-size: 1.25rem;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Video Player Modal */
+    .player-card {
       background: var(--bg);
       width: 100%;
       max-width: 860px;
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
     }
 
-    /* Vertical Layout when playing a Short */
-    .modal-content.vertical {
-      max-width: 400px;
+    .player-card.vertical {
+      max-width: 390px;
     }
 
-    .player-wrapper {
+    .player-box {
       width: 100%;
       aspect-ratio: 16 / 9;
       background: #000;
     }
 
-    .modal-content.vertical .player-wrapper {
+    .player-card.vertical .player-box {
       aspect-ratio: 9 / 16;
       max-height: 75vh;
     }
 
-    .player-wrapper video {
+    .player-box video {
       width: 100%;
       height: 100%;
-      object-fit: contain;
     }
 
-    .modal-footer {
-      padding: 16px 20px;
+    .player-footer {
+      padding: 14px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-    }
-
-    .close-btn {
-      background: var(--navy);
-      color: #FFFFFF;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-      flex-shrink: 0;
     }
   </style>
 </head>
 <body>
 
+  <!-- Top Navigation -->
   <header>
-    <a href="#" class="brand" onclick="resetFeed()">
+    <a href="#" class="brand" onclick="switchTab('home')">
       <!-- Custom Deep Navy TV Play Logo SVG -->
-      <svg width="42" height="36" viewBox="0 0 120 104" fill="none" xmlns="http://w3.org">
+      <svg width="38" height="32" viewBox="0 0 120 104" fill="none" xmlns="http://w3.org">
         <rect x="8" y="6" width="104" height="74" rx="18" fill="#082D6E"/>
         <path d="M51 28C51 25.8 53.4 24.4 55.3 25.5L77.5 38.5C79.4 39.6 79.4 42.4 77.5 43.5L55.3 56.5C53.4 57.6 51 56.2 51 54V28Z" fill="white"/>
-        <line x1="34" y1="78" x2="22" y2="94" stroke="#082D6E" stroke-width="10" stroke-linecap="round"/>
-        <line x1="86" y1="78" x2="98" y2="94" stroke="#082D6E" stroke-width="10" stroke-linecap="round"/>
-      </svg>
-      <span>Lobtube</span>
-    </a>
-
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Search Lobtube & Shorts..." onkeyup="filterContent()" />
-      <button onclick="filterContent()">Search</button>
-    </div>
-  </header>
-
-  <nav class="categories" id="categoryBar">
-    <button class="chip active" onclick="setCategory('All', this)">All</button>
-    <button class="chip" onclick="setCategory('Shorts', this)">Shorts</button>
-    <button class="chip" onclick="setCategory('Tech', this)">Tech</button>
-    <button class="chip" onclick="setCategory('Gaming', this)">Gaming</button>
-    <button class="chip" onclick="setCategory('Music', this)">Music</button>
-    <button class="chip" onclick="setCategory('Nature', this)">Nature</button>
-  </nav>
-
-  <main>
-    <!-- Regular Videos Grid -->
-    <div class="video-grid" id="videoGrid"></div>
-
-    <!-- Shorts Shelf -->
-    <section class="shorts-section" id="shortsSection">
-      <div class="section-header">
-        <!-- Custom Deep Navy Vertical Shorts Icon -->
-        <svg width="24" height="28" viewBox="0 0 24 28" fill="none" xmlns="http://w3.org">
-          <rect x="2" y="1" width="20" height="26" rx="6" fill="#082D6E"/>
-          <path d="M9.5 10.2C9.5 9.4 10.4 8.9 11.1 9.3L16.5 12.6C17.2 13 17.2 14 16.5 14.4L11.1 17.7C10.4 18.1 9.5 17.6 9.5 16.8V10.2Z" fill="white"/>
-        </svg>
-        <span>Shorts</span>
-      </div>
-      <div class="shorts-grid" id="shortsGrid"></div>
-    </section>
-  </main>
-
-  <!-- Video Player Modal -->
-  <div class="modal" id="playerModal">
-    <div class="modal-content" id="modalBox">
-      <div class="player-wrapper">
-        <video id="videoPlayer" controls playsinline></video>
-      </div>
-      <div class="modal-footer">
-        <div>
-          <h3 id="modalTitle">Video Title</h3>
-          <p id="modalChannel" style="color: var(--muted); font-size: 0.9rem;">Channel Name</p>
-        </div>
-        <button class="close-btn" onclick="closeModal()">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const videos = [
-      {
-        title: "Welcome to Lobtube — Official Platform Tour",
-        channel: "Lobtube Official",
-        views: "12K views • 2 days ago",
-        duration: "0:15",
-        category: "Tech",
-        thumb: "https://picsum.photos",
-        src: "https://googleapis.com"
-      },
-      {
-        title: "Ocean Waves & Coastal Sunset Timelapse",
