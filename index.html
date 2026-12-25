@@ -112,13 +112,14 @@
       color: #FFFFFF;
     }
 
-    /* Video Grid */
+    /* Main Container */
     main {
       padding: 24px;
       max-width: 1400px;
       margin: 0 auto;
     }
 
+    /* Regular Video Grid */
     .video-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -141,9 +142,6 @@
       border-radius: 12px;
       overflow: hidden;
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       border: 1px solid var(--border);
     }
 
@@ -195,12 +193,96 @@
       color: var(--muted);
     }
 
+    /* Shorts Section */
+    .shorts-section {
+      margin: 36px 0;
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .shorts-section.standalone {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+      border-bottom: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--navy);
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .shorts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 18px;
+    }
+
+    .short-card {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .short-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .short-thumb {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: var(--surface);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border);
+    }
+
+    .short-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .short-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .short-info {
+      margin-top: 10px;
+    }
+
+    .short-info h4 {
+      font-size: 0.95rem;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .short-info p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
     /* Video Player Modal */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.7);
       z-index: 200;
       align-items: center;
       justify-content: center;
@@ -217,7 +299,12 @@
       max-width: 860px;
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Vertical Layout when playing a Short */
+    .modal-content.vertical {
+      max-width: 400px;
     }
 
     .player-wrapper {
@@ -226,9 +313,15 @@
       background: #000;
     }
 
+    .modal-content.vertical .player-wrapper {
+      aspect-ratio: 9 / 16;
+      max-height: 75vh;
+    }
+
     .player-wrapper video {
       width: 100%;
       height: 100%;
+      object-fit: contain;
     }
 
     .modal-footer {
@@ -236,6 +329,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
 
     .close-btn {
@@ -246,6 +340,7 @@
       border-radius: 8px;
       font-weight: 600;
       cursor: pointer;
+      flex-shrink: 0;
     }
   </style>
 </head>
@@ -264,13 +359,14 @@
     </a>
 
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Search Lobtube..." onkeyup="filterVideos()" />
-      <button onclick="filterVideos()">Search</button>
+      <input type="text" id="searchInput" placeholder="Search Lobtube & Shorts..." onkeyup="filterContent()" />
+      <button onclick="filterContent()">Search</button>
     </div>
   </header>
 
   <nav class="categories" id="categoryBar">
     <button class="chip active" onclick="setCategory('All', this)">All</button>
+    <button class="chip" onclick="setCategory('Shorts', this)">Shorts</button>
     <button class="chip" onclick="setCategory('Tech', this)">Tech</button>
     <button class="chip" onclick="setCategory('Gaming', this)">Gaming</button>
     <button class="chip" onclick="setCategory('Music', this)">Music</button>
@@ -278,14 +374,28 @@
   </nav>
 
   <main>
+    <!-- Regular Videos Grid -->
     <div class="video-grid" id="videoGrid"></div>
+
+    <!-- Shorts Shelf -->
+    <section class="shorts-section" id="shortsSection">
+      <div class="section-header">
+        <!-- Custom Deep Navy Vertical Shorts Icon -->
+        <svg width="24" height="28" viewBox="0 0 24 28" fill="none" xmlns="http://w3.org">
+          <rect x="2" y="1" width="20" height="26" rx="6" fill="#082D6E"/>
+          <path d="M9.5 10.2C9.5 9.4 10.4 8.9 11.1 9.3L16.5 12.6C17.2 13 17.2 14 16.5 14.4L11.1 17.7C10.4 18.1 9.5 17.6 9.5 16.8V10.2Z" fill="white"/>
+        </svg>
+        <span>Shorts</span>
+      </div>
+      <div class="shorts-grid" id="shortsGrid"></div>
+    </section>
   </main>
 
   <!-- Video Player Modal -->
   <div class="modal" id="playerModal">
-    <div class="modal-content">
+    <div class="modal-content" id="modalBox">
       <div class="player-wrapper">
-        <video id="videoPlayer" controls></video>
+        <video id="videoPlayer" controls playsinline></video>
       </div>
       <div class="modal-footer">
         <div>
@@ -305,80 +415,8 @@
         views: "12K views • 2 days ago",
         duration: "0:15",
         category: "Tech",
-        thumb: "https://unsplash.com",
+        thumb: "https://picsum.photos",
         src: "https://googleapis.com"
       },
       {
         title: "Ocean Waves & Coastal Sunset Timelapse",
-        channel: "Blue Horizon",
-        views: "48K views • 1 week ago",
-        duration: "1:00",
-        category: "Nature",
-        thumb: "https://unsplash.com",
-        src: "https://googleapis.com"
-      },
-      {
-        title: "Building Clean Web Apps from Scratch",
-        channel: "CodeCraft",
-        views: "9.4K views • 3 days ago",
-        duration: "0:15",
-        category: "Tech",
-        thumb: "https://unsplash.com",
-        src: "https://googleapis.com"
-      },
-      {
-        title: "Retro Arcade Classics — Gameplay Highlights",
-        channel: "PixelLab",
-        views: "31K views • 5 days ago",
-        duration: "0:15",
-        category: "Gaming",
-        thumb: "https://unsplash.com",
-        src: "https://googleapis.com"
-      }
-    ];
-
-    let currentCategory = "All";
-
-    function renderVideos(list) {
-      const grid = document.getElementById("videoGrid");
-      grid.innerHTML = "";
-      list.forEach((v) => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.onclick = () => openModal(v);
-        card.innerHTML = `
-          <div class="thumb">
-            <img src="${v.thumb}" alt="${v.title}" />
-            <span class="duration">${v.duration}</span>
-          </div>
-          <div class="meta">
-            <div class="avatar">${v.channel[0]}</div>
-            <div class="details">
-              <h3>${v.title}</h3>
-              <p>${v.channel}</p>
-              <p>${v.views}</p>
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function setCategory(cat, btn) {
-      currentCategory = cat;
-      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      filterVideos();
-    }
-
-    function filterVideos() {
-      const query = document.getElementById("searchInput").value.toLowerCase();
-      const filtered = videos.filter(v => {
-        const matchesCat = currentCategory === "All" || v.category === currentCategory;
-        const matchesQuery = v.title.toLowerCase().includes(query) || v.channel.toLowerCase().includes(query);
-        return matchesCat && matchesQuery;
-      });
-      renderVideos(filtered);
-    }
-
-    function resetFeed() {
